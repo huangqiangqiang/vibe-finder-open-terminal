@@ -12,10 +12,11 @@ DIST_DIR := $(BUILD_ROOT)/dist
 APP_BUNDLE := $(DIST_DIR)/$(APP_BUNDLE_NAME)
 EXTENSION_BUNDLE := $(APP_BUNDLE)/Contents/PlugIns/$(EXTENSION_BUNDLE_NAME)
 
-INSTALL_DIR ?= $(HOME)/Applications
+INSTALL_DIR ?= /Applications
 INSTALLED_APP_BUNDLE := $(INSTALL_DIR)/$(APP_BUNDLE_NAME)
+UNINSTALL_SCRIPT := BuildSupport/uninstall.sh
 
-.PHONY: all build install clean
+.PHONY: all build install uninstall clean
 
 all: build
 
@@ -41,6 +42,9 @@ install: build
 	pluginkit -a "$(INSTALLED_APP_BUNDLE)/Contents/PlugIns/$(EXTENSION_BUNDLE_NAME)"
 	pluginkit -e use -i "$(EXTENSION_BUNDLE_ID)"
 	killall Finder || true
+
+uninstall:
+	bash "$(UNINSTALL_SCRIPT)" "$(INSTALLED_APP_BUNDLE)"
 
 clean:
 	rm -rf .build "$(BUILD_ROOT)"

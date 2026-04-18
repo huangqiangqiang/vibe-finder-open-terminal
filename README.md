@@ -1,5 +1,11 @@
 # Finder Open Terminal
 
+卸载已安装版本：
+
+```bash
+make uninstall
+```
+
 ```
 请从零生成一个完整可运行的 macOS 项目，目标是高保真复刻一个“Finder 右键菜单打开Terminal”的应用。不要自由发挥，不要改架构，不要增加额外功能，严格按下面规格输出完整项目文件内容。
 

@@ -28,11 +28,17 @@ final class FinderSyncExtension: FIFinderSync {
 
     @objc private func openTerminal(_ sender: Any?) {
         guard let folderURL = resolvedFolderURL(),
-              let requestURL = FinderTerminalCommand.makeOpenRequestURL(for: folderURL) else {
+              let requestURL = FinderTerminalCommand.makeOpenRequestURL(for: folderURL),
+              let hostApplicationURL = hostApplicationURL() else {
             return
         }
 
-        NSWorkspace.shared.open(requestURL)
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = false
+        configuration.addsToRecentItems = false
+
+        NSWorkspace.shared.open([requestURL], withApplicationAt: hostApplicationURL, configuration: configuration) { _, _ in
+        }
     }
 
     private func resolvedFolderURL() -> URL? {
@@ -56,5 +62,19 @@ final class FinderSyncExtension: FIFinderSync {
         }
 
         return itemURL.deletingLastPathComponent().standardizedFileURL
+    }
+
+    private func hostApplicationURL() -> URL? {
+        let extensionBundleURL = Bundle.main.bundleURL.standardizedFileURL
+        let appBundleURL = extensionBundleURL
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+
+        guard appBundleURL.pathExtension == "app" else {
+            return nil
+        }
+
+        return appBundleURL
     }
 }
